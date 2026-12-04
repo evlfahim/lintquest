@@ -59,7 +59,9 @@ export function createEngine(seed?: number, difficulty: Difficulty = 'normal'): 
 
   return {
     init(newSeed?: number, newDifficulty?: Difficulty): RunState {
-      current = createRunState(newSeed ?? Math.floor(Math.random() * 1e9), newDifficulty ?? 'normal');
+      const seed = newSeed ?? current.seed;
+      const difficulty = newDifficulty ?? current.difficulty;
+      current = createRunState(seed, difficulty);
       return cloneState(current);
     },
     step(action: PlayerAction): StepResult {

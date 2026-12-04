@@ -92,3 +92,20 @@ describe('engine leaderboard', () => {
     expect(eng2.leaderboard()).toHaveLength(1);
   });
 });
+
+describe('init with no args', () => {
+  it('preserves existing seed and difficulty', () => {
+    const eng = createEngine(42, 'strict');
+    const fresh = eng.init();
+    expect(fresh.seed).toBe(42);
+    expect(fresh.difficulty).toBe('strict');
+    expect(fresh.turns).toBe(0);
+  });
+
+  it('preserves seed but allows overriding difficulty', () => {
+    const eng = createEngine(42, 'strict');
+    const fresh = eng.init(undefined, 'loose');
+    expect(fresh.seed).toBe(42);
+    expect(fresh.difficulty).toBe('loose');
+  });
+});
