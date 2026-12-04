@@ -33,7 +33,7 @@ Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) wi
 - [x] 4. Implement movement rules: errors block or hazard-check, clean tiles are walkable
 - [x] 5. Implement error-fixing mechanic: player actions clear errors and open paths
 - [x] 6. Add health/energy and scoring systems with unit tests
-- [ ] 7. Build the browser shell: canvas/DOM renderer, keyboard and touch controls
+- [x] 7. Build the browser shell: canvas/DOM renderer, keyboard and touch controls
 - [ ] 8. Add difficulty tiers and run-state save/load
 - [ ] 9. Wire the core engine behind a plugin-style API (init, step, fix, state)
 - [ ] 10. Add leaderboard/best-run persistence
