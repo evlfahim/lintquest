@@ -6,15 +6,15 @@ describe('health/energy systems', () => {
     const s = createRunState(7, 'loose');
     s.player.hp = 9;
     const events = healPlayer(s, 5);
-    expect(s.player.hp).toBe(10);
-    expect(events).toEqual([{ type: 'healed', amount: 1 }]);
+    expect(s.player.hp).toBe(s.player.maxHp);
+    expect(events).toEqual([{ type: 'healed', amount: s.player.maxHp - 9 }]);
   });
 
   it('regenEnergy caps at maxEnergy', () => {
     const s = createRunState(7, 'loose');
     s.player.energy = 9;
     regenEnergy(s, 5);
-    expect(s.player.energy).toBe(10);
+    expect(s.player.energy).toBe(s.player.maxEnergy);
   });
 
   it('fixScore scales with combo', () => {

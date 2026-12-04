@@ -1,5 +1,5 @@
 /** LintQuest browser shell — thin DOM/canvas layer over the pure core engine. */
-import { createRunState, step, ENGINE_VERSION } from '../core';
+import { createRunState, step, serializeRun, deserializeRun, ENGINE_VERSION } from '../core';
 import type { Difficulty, RunState, StepEvent } from '../core';
 import { draw, tileAt } from './renderer';
 
@@ -22,6 +22,8 @@ app.innerHTML = `
             <option value="loose">loose</option>
           </select>
         </label>
+        <button id="lq-save">Save</button>
+        <button id="lq-load">Load</button>
         <button id="lq-new">New run</button>
       </div>
     </header>
@@ -192,6 +194,22 @@ document.querySelectorAll<HTMLButtonElement>('.lq-dpad button').forEach((btn) =>
 document.getElementById('lq-fix')!.addEventListener('click', () => doAction({ type: 'fix' }));
 document.getElementById('lq-wait')!.addEventListener('click', () => doAction({ type: 'wait' }));
 document.getElementById('lq-new')!.addEventListener('click', () => newRun(diffSel.value as Difficulty));
+document.getElementById('lq-save')!.addEventListener('click', () => {
+  try {
+    localStorage.setItem('lintquest-save', serializeRun(state));
+    pushLog('Run saved');
+  } catch { pushLog('Save failed'); }
+});
+document.getElementById('lq-load')!.addEventListener('click', () => {
+  try {
+    const raw = localStorage.getItem('lintquest-save');
+    if (!raw) { pushLog('No save found'); return; }
+    state = deserializeRun(raw);
+    diffSel.value = state.difficulty;
+    pushLog('Run loaded');
+    render();
+  } catch { pushLog('Load failed — invalid save'); }
+});
 diffSel.addEventListener('change', () => newRun(diffSel.value as Difficulty));
 
 canvas.addEventListener('mousemove', (e) => {

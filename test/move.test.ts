@@ -58,7 +58,7 @@ describe('movePlayer', () => {
     const hpBefore = s.player.hp;
     const r = movePlayer(s, 'right');
     expect(r.events.some((e) => e.type === 'hazard' && e.errorId === err.id)).toBe(true);
-    expect(r.state.player.hp).toBe(hpBefore - 2);
+    expect(r.state.player.hp).toBe(hpBefore - 3); // strict hazard damage
   });
 
   it('applies trap damage on unused-var tiles', () => {
@@ -70,7 +70,7 @@ describe('movePlayer', () => {
     const hpBefore = s.player.hp;
     const r = movePlayer(s, 'right');
     expect(r.events.some((e) => e.type === 'trap' && e.errorId === err.id)).toBe(true);
-    expect(r.state.player.hp).toBe(hpBefore - 1);
+    expect(r.state.player.hp).toBe(hpBefore - 2); // strict trap damage
   });
 
   it('does not mutate the input state', () => {

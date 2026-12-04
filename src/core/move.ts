@@ -5,7 +5,8 @@
  */
 import type { CodeError, Grid, Position, RunState, StepEvent, StepResult, Tile } from './types';
 import { getError, getTile, inBounds } from './types';
-import { applyCleanTileBonus } from './health';
+import { applyCleanTileBonus, SCORE_PER_CLEAN_MOVE } from './health';
+import { difficultyConfig } from './difficulty';
 
 export const HAZARD_DAMAGE = 2;
 export const TRAP_DAMAGE = 1;
@@ -45,6 +46,9 @@ function errorAt(grid: Grid, pos: Position): CodeError | null {
 export function movePlayer(state: RunState, dir: keyof typeof DIRS): StepResult {
   const next = cloneState(state);
   const events: StepEvent[] = [];
+  const cfg = difficultyConfig(next.difficulty);
+  const hazardDamage = cfg.hazardDamage;
+  const trapDamage = cfg.trapDamage;
   const d = DIRS[dir];
   const from = { ...next.player.pos };
   const to = { x: from.x + d.x, y: from.y + d.y };
@@ -85,18 +89,22 @@ export function movePlayer(state: RunState, dir: keyof typeof DIRS): StepResult 
 
   // Hazard / trap damage.
   if (err && err.severity === 'hazard') {
-    next.player.hp = Math.max(0, next.player.hp - HAZARD_DAMAGE);
+    next.player.hp = Math.max(0, next.player.hp - hazardDamage);
     next.player.combo = 0;
-    events.push({ type: 'hazard', errorId: err.id, damage: HAZARD_DAMAGE });
+    events.push({ type: 'hazard', errorId: err.id, damage: hazardDamage });
   } else if (err && err.severity === 'trap') {
-    next.player.hp = Math.max(0, next.player.hp - TRAP_DAMAGE);
+    next.player.hp = Math.max(0, next.player.hp - trapDamage);
     next.player.combo = 0;
-    events.push({ type: 'trap', errorId: err.id, damage: TRAP_DAMAGE });
+    events.push({ type: 'trap', errorId: err.id, damage: trapDamage });
   }
 
   // Clean-tile bonus: no unfixed error on the tile we landed on.
   if (!err) {
     events.push(...applyCleanTileBonus(next));
+    // Scale the bonus by difficulty (clean-move score is the only score
+    // added here, so adjust the delta rather than the total).
+    const bonus = Math.round(SCORE_PER_CLEAN_MOVE * cfg.scoreMultiplier);
+    next.score = next.score - SCORE_PER_CLEAN_MOVE + bonus;
   }
 
   // Reaching the exit wins the run.

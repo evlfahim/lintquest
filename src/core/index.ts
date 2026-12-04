@@ -6,3 +6,5 @@ export * from './run';
 export * from './fix';
 export * from './step';
 export * from './health';
+export * from './difficulty';
+export * from './save';

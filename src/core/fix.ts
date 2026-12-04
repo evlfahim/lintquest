@@ -7,6 +7,7 @@
 import type { CodeError, Grid, Position, RunState, StepEvent, StepResult } from './types';
 import { getError, getTile } from './types';
 import { healPlayer, HEAL_ON_FIX } from './health';
+import { difficultyConfig } from './difficulty';
 
 export const FIX_ENERGY_COST = 1;
 export const FIX_BASE_SCORE = 10;
@@ -54,6 +55,8 @@ export function nearestFixableError(state: RunState): CodeError | null {
 export function fixError(state: RunState, errorId: string): StepResult {
   const next = cloneState(state);
   const events: StepEvent[] = [];
+  const cfg = difficultyConfig(next.difficulty);
+  const fixCost = cfg.fixEnergyCost;
 
   if (state.status !== 'active') return { state: next, events };
 
@@ -65,16 +68,16 @@ export function fixError(state: RunState, errorId: string): StepResult {
     return { state: next, events };
   }
 
-  if (next.player.energy < FIX_ENERGY_COST) {
+  if (next.player.energy < fixCost) {
     events.push({ type: 'blocked', reason: 'error', pos: { ...err.pos } });
     return { state: next, events };
   }
 
-  next.player.energy -= FIX_ENERGY_COST;
+  next.player.energy -= fixCost;
   err.fixed = true;
   next.player.combo += 1;
   next.player.bestCombo = Math.max(next.player.bestCombo, next.player.combo);
-  const gained = FIX_BASE_SCORE * next.player.combo;
+  const gained = Math.round(FIX_BASE_SCORE * next.player.combo * cfg.scoreMultiplier);
   next.score += gained;
   next.fixes += 1;
   next.turns += 1;
