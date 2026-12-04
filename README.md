@@ -22,9 +22,9 @@ Open the printed local URL (default http://localhost:5173).
 - Errors are terrain:
   - **Lint warnings** block movement — fix them to open the path.
   - **Type errors** are hazards — stepping on them costs HP.
-  - **Unused vars** are traps — stepping on them costs energy.
+  - **Unused vars** are traps — stepping on them costs HP.
 - Fixing a file's errors clears corridors and unlocks doors. Reach the exit to win.
-- Clean files heal; messy tiles drain. Score and combo grow with consecutive clean fixes.
+- Fixing an error heals the player (+1 HP); clean moves grant energy and score. Score and combo grow with consecutive clean fixes.
 - Difficulty tiers: **strict** (harder, more HP loss, higher score multiplier), **normal**, **loose**.
 - Save/Load persists the run in localStorage; finished runs are recorded on a local best-runs leaderboard.
 
@@ -86,8 +86,7 @@ To ship as a plugin:
 
 ## Testing
 
-`npm test` runs the vitest suite (core logic only; no DOM). Tests create temporary files in the OS temp folder and clean up after themselves.
-
+`npm test` runs the vitest suite (core logic only; no DOM).
 ## License
 
 MIT
