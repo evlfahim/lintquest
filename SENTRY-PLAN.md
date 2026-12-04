@@ -38,4 +38,4 @@ Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) wi
 - [x] 9. Wire the core engine behind a plugin-style API (init, step, fix, state)
 - [x] 10. Add leaderboard/best-run persistence
 - [x] 11. Polish UI: HUD, error tooltips, clean-code celebration feedback
-- [ ] 12. Write README with run instructions and plugin-wrapping guide
+- [x] 12. Write README with run instructions and plugin-wrapping guide
