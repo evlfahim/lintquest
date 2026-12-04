@@ -109,3 +109,32 @@ describe('init with no args', () => {
     expect(fresh.difficulty).toBe('loose');
   });
 });
+
+describe('step unknown action', () => {
+  it('throws on unknown action type', () => {
+    const eng = createEngine(1, 'normal');
+    expect(() => eng.step({ type: 'bogus' } as never)).toThrow(/Unknown action type/);
+  });
+});
+
+describe('recordRun idempotency', () => {
+  it('dedupes by seed/score/status', () => {
+    const eng = createEngine(7, 'normal');
+    const s = eng.state();
+    s.status = 'won'; s.score = 500; s.player.bestCombo = 4;
+    eng.load(JSON.stringify({ version: 1, savedAt: new Date().toISOString(), state: s }));
+    const e1 = eng.recordRun();
+    const e2 = eng.recordRun();
+    expect(e1).not.toBeNull();
+    expect(e2).not.toBeNull();
+    expect(eng.leaderboard()).toHaveLength(1);
+  });
+});
+
+describe('load friendly errors', () => {
+  it('wraps JSON.parse errors in Invalid save: ...', () => {
+    const eng = createEngine(1, 'normal');
+    expect(() => eng.load('not json{')).toThrow(/^Invalid save: /);
+    expect(() => eng.load('null')).toThrow(/^Invalid save: /);
+  });
+});

@@ -13,5 +13,9 @@ export function step(state: RunState, action: PlayerAction): StepResult {
       return fixNearest(state);
     case 'fix-nearest':
       return fixNearest(state);
+    default: {
+      const t = (action as { type?: unknown })?.type;
+      throw new Error(`Unknown action type: ${String(t)}`);
+    }
   }
 }

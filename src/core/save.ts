@@ -19,7 +19,13 @@ export function serializeRun(state: RunState, savedAt: string = new Date().toISO
 }
 
 export function deserializeRun(json: string): RunState {
-  const parsed = JSON.parse(json) as SaveEnvelope | RunState;
+  let parsed: SaveEnvelope | RunState;
+  try {
+    parsed = JSON.parse(json) as SaveEnvelope | RunState;
+  } catch (err) {
+    throw new Error(`Invalid save: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  if (!parsed || typeof parsed !== 'object') throw new Error('Invalid save: not an object');
   const state = ('state' in parsed && parsed.state) ? parsed.state : parsed;
   validateRunState(state);
   return state;
@@ -49,6 +55,13 @@ export function runToJSON(state: RunState): SaveEnvelope {
 
 /** Parse a plain object back into a RunState. */
 export function runFromJSON(obj: unknown): RunState {
+  if (typeof obj === 'string') {
+    try {
+      obj = JSON.parse(obj);
+    } catch (err) {
+      throw new Error(`Invalid save: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
   const envelope = obj as SaveEnvelope;
   const state = envelope && envelope.state ? envelope.state : (obj as RunState);
   validateRunState(state);

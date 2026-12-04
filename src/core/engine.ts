@@ -95,6 +95,10 @@ export function createEngine(seed?: number, difficulty: Difficulty = 'normal'): 
     recordRun(): LeaderboardEntry | null {
       if (current.status !== 'won' && current.status !== 'lost') return null;
       const entry = createEntry(current);
+      const existing = leaderboard.find(
+        (e) => e.seed === entry.seed && e.score === entry.score && e.status === entry.status
+      );
+      if (existing) return { ...existing };
       leaderboard = addEntry(leaderboard, entry);
       return entry;
     },
