@@ -1,0 +1,18 @@
+{
+  "name": "lintquest",
+  "version": "0.1.0",
+  "description": "Browser roguelike where lint and type errors are the terrain",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

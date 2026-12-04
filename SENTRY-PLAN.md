@@ -27,7 +27,7 @@ TypeScript + Vite + vanilla DOM/canvas rendering, Node test runner (vitest) for 
 Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) with no DOM imports; the browser app is a thin shell over it. Wrap it as a plugin by exporting the engine as an npm package or a VS Code/editor extension that imports the same core and renders errors as inline diagnostics or a sidebar quest log.
 
 ## Steps
-- [ ] 1. Scaffold project with npm and TypeScript, add vitest, and run a smoke test
+- [x] 1. Scaffold project with npm and TypeScript, add vitest, and run a smoke test
 - [ ] 2. Define core types (Grid, Error, Player, RunState) in a pure module with no DOM dependencies
 - [ ] 3. Implement dungeon generation that places files, errors, and doors
 - [ ] 4. Implement movement rules: errors block or hazard-check, clean tiles are walkable
