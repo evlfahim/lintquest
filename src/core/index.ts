@@ -1,4 +1,3 @@
-export const ENGINE_VERSION = '0.1.0';
 export * from './types';
 export * from './generate';
 export * from './move';
@@ -8,3 +7,4 @@ export * from './step';
 export * from './health';
 export * from './difficulty';
 export * from './save';
+export * from './engine';

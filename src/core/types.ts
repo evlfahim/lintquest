@@ -100,14 +100,6 @@ export type StepEvent =
   | { type: 'won' }
   | { type: 'lost' };
 
-/** Plugin-style API surface (implemented in later steps). */
-export interface LintQuestEngine {
-  init(seed?: number, difficulty?: Difficulty): RunState;
-  step(state: RunState, action: PlayerAction): StepResult;
-  fix(state: RunState, errorId: string): StepResult;
-  state(): RunState;
-}
-
 export type PlayerAction =
   | { type: 'move'; dir: 'up' | 'down' | 'left' | 'right' }
   | { type: 'wait' }
