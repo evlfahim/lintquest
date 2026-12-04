@@ -39,7 +39,7 @@ Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) wi
 - [x] 10. Add leaderboard/best-run persistence
 - [x] 11. Polish UI: HUD, error tooltips, clean-code celebration feedback
 - [x] 12. Write README with run instructions and plugin-wrapping guide
-- [ ] 13. Fix the door deadlock: only require errors on the player's side of the door (or make the door open when all reachable errors are fixed), and verify with a greedy-player win test across seeds
+- [x] 13. Fix the door deadlock: only require errors on the player's side of the door (or make the door open when all reachable errors are fixed), and verify with a greedy-player win test across seeds
 - [ ] 14. Make engine.init() with no args preserve the engine's existing seed/difficulty instead of resetting to normal/random
 - [ ] 15. Align README with actual behavior: traps cost HP (not energy), healing happens on fix (not on clean tiles), and remove the stale temp-file test claim
 - [ ] 16. Make recordRun() idempotent (dedupe by seed/score/status) and make step() throw on unknown action types and load() wrap JSON.parse errors in friendly 'Invalid save: ...' messages

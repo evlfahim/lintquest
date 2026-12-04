@@ -2,11 +2,12 @@
  * Error-fixing mechanic — pure TypeScript, no DOM dependencies.
  * The player fixes errors by acting on an adjacent (or current-tile) error.
  * Fixing costs energy, builds combo, awards score, and opens the locked
- * door once every error is fixed.
+ * door once every error on the player's side of the door is fixed.
  */
 import type { CodeError, Grid, Position, RunState, StepEvent, StepResult } from './types';
 import { getError, getTile } from './types';
 import { healPlayer, HEAL_ON_FIX } from './health';
+import { reachableUnfixedErrors } from './reach';
 import { difficultyConfig } from './difficulty';
 
 export const FIX_ENERGY_COST = 1;
@@ -84,8 +85,8 @@ export function fixError(state: RunState, errorId: string): StepResult {
   events.push({ type: 'fixed', errorId: err.id, combo: next.player.combo, score: gained });
   events.push(...healPlayer(next, HEAL_ON_FIX));
 
-  // Locked door opens when every error is fixed.
-  const allFixed = next.grid.errors.every((e) => e.fixed);
+  // Locked door opens when every error on the player's side of the door is fixed.
+  const allFixed = reachableUnfixedErrors(next).length === 0;
   if (allFixed) {
     for (let i = 0; i < next.grid.tiles.length; i++) {
       const t = next.grid.tiles[i];
