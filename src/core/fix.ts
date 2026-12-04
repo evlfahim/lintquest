@@ -6,6 +6,7 @@
  */
 import type { CodeError, Grid, Position, RunState, StepEvent, StepResult } from './types';
 import { getError, getTile } from './types';
+import { healPlayer, HEAL_ON_FIX } from './health';
 
 export const FIX_ENERGY_COST = 1;
 export const FIX_BASE_SCORE = 10;
@@ -78,6 +79,7 @@ export function fixError(state: RunState, errorId: string): StepResult {
   next.fixes += 1;
   next.turns += 1;
   events.push({ type: 'fixed', errorId: err.id, combo: next.player.combo, score: gained });
+  events.push(...healPlayer(next, HEAL_ON_FIX));
 
   // Locked door opens when every error is fixed.
   const allFixed = next.grid.errors.every((e) => e.fixed);

@@ -5,3 +5,4 @@ export * from './move';
 export * from './run';
 export * from './fix';
 export * from './step';
+export * from './health';

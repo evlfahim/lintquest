@@ -5,6 +5,7 @@
  */
 import type { CodeError, Grid, Position, RunState, StepEvent, StepResult, Tile } from './types';
 import { getError, getTile, inBounds } from './types';
+import { applyCleanTileBonus } from './health';
 
 export const HAZARD_DAMAGE = 2;
 export const TRAP_DAMAGE = 1;
@@ -91,6 +92,11 @@ export function movePlayer(state: RunState, dir: keyof typeof DIRS): StepResult 
     next.player.hp = Math.max(0, next.player.hp - TRAP_DAMAGE);
     next.player.combo = 0;
     events.push({ type: 'trap', errorId: err.id, damage: TRAP_DAMAGE });
+  }
+
+  // Clean-tile bonus: no unfixed error on the tile we landed on.
+  if (!err) {
+    events.push(...applyCleanTileBonus(next));
   }
 
   // Reaching the exit wins the run.
