@@ -8,6 +8,7 @@ import { createRunState } from './run';
 import { step as stepRun } from './step';
 import { fixError, fixNearest, nearestFixableError } from './fix';
 import { serializeRun, deserializeRun } from './save';
+import { createEntry, addEntry, leaderboardToJSON, leaderboardFromJSON, type LeaderboardEntry } from './leaderboard';
 
 export const ENGINE_VERSION = '0.1.0';
 
@@ -28,6 +29,14 @@ export interface LintQuestEngine {
   load(json: string): RunState;
   /** Engine version string. */
   version(): string;
+  /** Record the finished run on the leaderboard (no-op if still active). Returns entry or null. */
+  recordRun(): LeaderboardEntry | null;
+  /** Current leaderboard (sorted, top entries). */
+  leaderboard(): LeaderboardEntry[];
+  /** Serialize leaderboard to JSON. */
+  saveLeaderboard(): string;
+  /** Restore leaderboard from JSON. */
+  loadLeaderboard(json: string): LeaderboardEntry[];
 }
 
 function cloneState(state: RunState): RunState {
@@ -46,6 +55,7 @@ function cloneState(state: RunState): RunState {
 /** Create a plugin-style engine instance. */
 export function createEngine(seed?: number, difficulty: Difficulty = 'normal'): LintQuestEngine {
   let current: RunState = createRunState(seed ?? Math.floor(Math.random() * 1e9), difficulty);
+  let leaderboard: LeaderboardEntry[] = [];
 
   return {
     init(newSeed?: number, newDifficulty?: Difficulty): RunState {
@@ -79,6 +89,22 @@ export function createEngine(seed?: number, difficulty: Difficulty = 'normal'): 
     },
     version(): string {
       return ENGINE_VERSION;
+    },
+    recordRun(): LeaderboardEntry | null {
+      if (current.status !== 'won' && current.status !== 'lost') return null;
+      const entry = createEntry(current);
+      leaderboard = addEntry(leaderboard, entry);
+      return entry;
+    },
+    leaderboard(): LeaderboardEntry[] {
+      return leaderboard.map((e) => ({ ...e }));
+    },
+    saveLeaderboard(): string {
+      return leaderboardToJSON(leaderboard);
+    },
+    loadLeaderboard(json: string): LeaderboardEntry[] {
+      leaderboard = leaderboardFromJSON(json);
+      return leaderboard.map((e) => ({ ...e }));
     },
   };
 }

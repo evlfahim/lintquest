@@ -39,3 +39,9 @@ body { margin: 0; background: #0e1118; color: #e6e9f0; font-family: ui-monospace
 .lq-dpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
 .lq-actions { display: flex; gap: 8px; }
 .lq-footer { text-align: center; font-size: 0.7rem; color: #5a6378; }
+
+.lq-leaderboard { margin-top: 12px; }
+.lq-leaderboard h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a8f9e; margin: 0 0 6px; }
+.lq-leaderboard ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; }
+.lq-leaderboard li { background: #1a1d26; border: 1px solid #262a36; border-radius: 6px; padding: 5px 8px; color: #c8ccd8; }
+.lq-leaderboard li b { color: #e0a030; }

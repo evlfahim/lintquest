@@ -8,3 +8,4 @@ export * from './health';
 export * from './difficulty';
 export * from './save';
 export * from './engine';
+export * from './leaderboard';

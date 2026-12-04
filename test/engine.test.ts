@@ -71,3 +71,24 @@ describe('plugin-style engine API', () => {
     expect(fresh.turns).toBe(0);
   });
 });
+
+describe('engine leaderboard', () => {
+  it('records finished runs and persists leaderboard', () => {
+    const eng = createEngine(7, 'normal');
+    expect(eng.recordRun()).toBeNull();
+    // force finish by stepping until lost/won is hard; instead load a finished state
+    const s = eng.state();
+    s.status = 'won';
+    s.score = 500;
+    s.player.bestCombo = 4;
+    // load a finished state via save/load
+    eng.load(JSON.stringify({ version: 1, savedAt: new Date().toISOString(), state: s }));
+    const entry = eng.recordRun();
+    expect(entry?.score).toBe(500);
+    expect(eng.leaderboard()).toHaveLength(1);
+    const json = eng.saveLeaderboard();
+    const eng2 = createEngine(1, 'normal');
+    eng2.loadLeaderboard(json);
+    expect(eng2.leaderboard()).toHaveLength(1);
+  });
+});

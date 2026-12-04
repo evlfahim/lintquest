@@ -1,5 +1,6 @@
 /** LintQuest browser shell — thin DOM/canvas layer over the pure core engine. */
-import { createRunState, step, serializeRun, deserializeRun, ENGINE_VERSION } from '../core';
+import { createRunState, step, serializeRun, deserializeRun, createEntry, addEntry, leaderboardToJSON, leaderboardFromJSON, ENGINE_VERSION } from '../core';
+import type { LeaderboardEntry } from '../core';
 import type { Difficulty, RunState, StepEvent } from '../core';
 import { draw, tileAt } from './renderer';
 
@@ -44,6 +45,10 @@ app.innerHTML = `
         </div>
         <div id="lq-status" class="lq-status"></div>
         <div id="lq-log" class="lq-log"></div>
+        <div class="lq-leaderboard">
+          <h2>Best runs</h2>
+          <ol id="lq-lb"></ol>
+        </div>
         <div class="lq-legend">
           <div><i style="background:#e0a030"></i> lint-warning — blocks</div>
           <div><i style="background:#e05050"></i> type-error — hazard</div>
@@ -72,6 +77,43 @@ const canvas = document.getElementById('lq-canvas') as HTMLCanvasElement;
 const tooltip = document.getElementById('lq-tooltip') as HTMLDivElement;
 const flashEl = document.getElementById('lq-flash') as HTMLDivElement;
 const logEl = document.getElementById('lq-log') as HTMLDivElement;
+const lbEl = document.getElementById('lq-lb') as HTMLOListElement;
+const LB_KEY = 'lintquest-leaderboard';
+let leaderboard: LeaderboardEntry[] = loadLeaderboard();
+
+function loadLeaderboard(): LeaderboardEntry[] {
+  try {
+    const raw = localStorage.getItem(LB_KEY);
+    return raw ? leaderboardFromJSON(raw) : [];
+  } catch { return []; }
+}
+function saveLeaderboard(): void {
+  try { localStorage.setItem(LB_KEY, leaderboardToJSON(leaderboard)); } catch { /* ignore */ }
+}
+function recordFinishedRun(): void {
+  if (state.status !== 'won' && state.status !== 'lost') return;
+  if (leaderboard.some((e) => e.seed === state.seed && e.score === state.score && e.status === state.status)) return;
+  try {
+    const entry = createEntry(state);
+    leaderboard = addEntry(leaderboard, entry);
+    saveLeaderboard();
+    pushLog(`★ Recorded on leaderboard (score ${entry.score})`);
+  } catch { /* ignore */ }
+}
+function renderLeaderboard(): void {
+  lbEl.innerHTML = '';
+  if (leaderboard.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'No finished runs yet';
+    lbEl.appendChild(li);
+    return;
+  }
+  leaderboard.forEach((e, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<b>#${i + 1}</b> ${e.score} pts · ${e.difficulty} · ${e.status} · ${e.turns}t · combo ×${e.bestCombo}`;
+    lbEl.appendChild(li);
+  });
+}
 const statusEl = document.getElementById('lq-status') as HTMLDivElement;
 const diffSel = document.getElementById('lq-diff') as HTMLSelectElement;
 
@@ -140,6 +182,8 @@ function render(): void {
     state.status === 'won' ? '★ Won — press New run' :
     state.status === 'lost' ? '✖ Lost — press New run' : 'Exploring…';
   statusEl.className = `lq-status lq-status-${state.status}`;
+  recordFinishedRun();
+  renderLeaderboard();
 
   // Tooltip for hovered tile
   if (hover) {
