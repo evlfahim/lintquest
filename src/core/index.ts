@@ -3,3 +3,5 @@ export * from './types';
 export * from './generate';
 export * from './move';
 export * from './run';
+export * from './fix';
+export * from './step';

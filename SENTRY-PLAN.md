@@ -31,7 +31,7 @@ Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) wi
 - [x] 2. Define core types (Grid, Error, Player, RunState) in a pure module with no DOM dependencies
 - [x] 3. Implement dungeon generation that places files, errors, and doors
 - [x] 4. Implement movement rules: errors block or hazard-check, clean tiles are walkable
-- [ ] 5. Implement error-fixing mechanic: player actions clear errors and open paths
+- [x] 5. Implement error-fixing mechanic: player actions clear errors and open paths
 - [ ] 6. Add health/energy and scoring systems with unit tests
 - [ ] 7. Build the browser shell: canvas/DOM renderer, keyboard and touch controls
 - [ ] 8. Add difficulty tiers and run-state save/load

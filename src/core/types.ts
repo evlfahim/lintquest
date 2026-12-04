@@ -110,7 +110,9 @@ export interface LintQuestEngine {
 
 export type PlayerAction =
   | { type: 'move'; dir: 'up' | 'down' | 'left' | 'right' }
-  | { type: 'wait' };
+  | { type: 'wait' }
+  | { type: 'fix' }
+  | { type: 'fix-nearest' };
 
 /** Helpers */
 export function tileIndex(grid: Grid, pos: Position): number {
