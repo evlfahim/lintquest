@@ -1,0 +1,2 @@
+- 2026-12-04 05:28 Step 1 done: Scaffolded LintQuest: npm + TypeScript (strict) + Vite + vitest. Pure core module (src/core), thin app shell (src/app/main.ts), smoke test passing, typecheck and vite build both clean.
+- 2026-12-04 05:35 Step 2 done: Core types defined in src/core/types.ts (Grid, CodeError, Player, RunState, StepResult/StepEvent, LintQuestEngine API, helpers). Pure module, no DOM imports. Unit tests in test/types.test.ts; vitest + typecheck clean.
