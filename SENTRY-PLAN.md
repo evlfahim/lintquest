@@ -37,5 +37,5 @@ Keep the engine in a pure TypeScript module (grid, errors, movement, scoring) wi
 - [x] 8. Add difficulty tiers and run-state save/load
 - [x] 9. Wire the core engine behind a plugin-style API (init, step, fix, state)
 - [x] 10. Add leaderboard/best-run persistence
-- [ ] 11. Polish UI: HUD, error tooltips, clean-code celebration feedback
+- [x] 11. Polish UI: HUD, error tooltips, clean-code celebration feedback
 - [ ] 12. Write README with run instructions and plugin-wrapping guide
